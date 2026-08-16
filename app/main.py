@@ -315,7 +315,7 @@ class SchedulerApp(ctk.CTk):
 
         ctk.CTkLabel(
             sidebar,
-            text="TrueConf\nScheduler",
+            text="Hello ✋",
             font=ctk.CTkFont(size=26, weight="bold"),
         ).pack(pady=(40, 50))
 
