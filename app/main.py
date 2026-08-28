@@ -77,9 +77,15 @@ def next_run(send_time, timezone_name):
     tz = ZoneInfo(timezone_name)
     now = datetime.now(tz)
     target_time = parse_send_time(send_time)
+
     target = datetime.combine(now.date(), target_time, tzinfo=tz)
+
     if now >= target:
         target += timedelta(days=1)
+
+    while target.weekday() >= 5:
+        target += timedelta(days=1)
+
     return target
 
 
